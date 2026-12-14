@@ -1,0 +1,30 @@
+extends Node
+
+@onready var AllDialog := FileAccess.open("res://NPC_dialog.txt",FileAccess.READ).get_as_text()
+
+func _ready() -> void:
+	LoadDialog("TestNPC",0,0)
+
+func LoadDialog(NPCName:String,Act:int,Part:int):
+	AllDialog = AllDialog.remove_chars("\n")
+	var SplitText:Array = AllDialog.split("--")
+	RemoveBlanks(SplitText)
+	var SecSplitText = SplitAgain(SplitText)
+	var DialogDictionary:Dictionary = {}
+	
+	for i in range(SecSplitText.size()):
+		DialogDictionary.set(SecSplitText[i][0],SecSplitText[i][1])
+	#print(DialogDictionary)
+	var key = NPCName+"/"+str(Act)+"/"+str(Part)
+	return DialogDictionary[key]
+	
+func RemoveBlanks(array:Array):
+	for i in range(array.size()-1):
+		if array[i] == "":
+			array.remove_at(i)
+
+func SplitAgain(array:Array):
+	var temp = []
+	for i in range(array.size()):
+		temp.append(array[i].split("="))
+	return temp
