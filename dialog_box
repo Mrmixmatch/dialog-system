@@ -1,0 +1,21 @@
+extends Control
+
+@export var text:String
+@export var icon:CompressedTexture2D
+@export var speakerData:Array
+
+func _ready() -> void:
+	$DialogBox/Button.icon = icon
+	$SpeakerLabel.text = speakerData[0]
+	$DialogBox/Button.text = LoadTXTDialog.LoadDialog(speakerData[0],speakerData[1],speakerData[2])
+
+func _on_button_pressed() -> void:
+	if speakerData[2]+1 < speakerData[3]:
+		speakerData[2] +=1
+	$DialogBox/Button.text = LoadTXTDialog.LoadDialog(speakerData[0],speakerData[1],speakerData[2])
+	#TypeText(LoadTXTDialog.LoadDialog(speakerData[0],speakerData[1],speakerData[2]))
+
+#func TypeText(sentence:String):
+#	for i in range(sentence.length()+1):
+#		$DialogBox/Button.text = sentence.substr(0,i)
+#		await get_tree().create_timer(0.1).timeout
