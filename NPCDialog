@@ -1,0 +1,17 @@
+extends Button
+@export var Dialog:String = " "
+@onready var dialog_box:PackedScene = load("res://dialog_box.tscn")
+var talking:bool = false
+
+func _ready() -> void:
+	Dialog = LoadTXTDialog.LoadDialog(get_parent().name,0,0)
+
+func _on_pressed() -> void:
+	if talking == false:
+		talking = true
+		var Pdialog_box:Node = dialog_box.instantiate()
+		Pdialog_box.global_position = Vector2(Pdialog_box.global_position.x,Pdialog_box.global_position.y-150)
+		#Pdialog_box.text = Dialog
+		Pdialog_box.icon = get_parent().texture
+		Pdialog_box.speakerData = [get_parent().name,0,0,2]
+		get_parent().add_child(Pdialog_box)
